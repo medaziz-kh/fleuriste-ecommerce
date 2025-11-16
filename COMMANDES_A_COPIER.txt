@@ -1,0 +1,76 @@
+=== COMMANDES À COPIER-COLLER ===
+
+Copiez-collez ces commandes dans votre terminal, une par une!
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 1: ALLER DANS VOTRE DOSSIER
+═══════════════════════════════════════════════════════════════
+
+cd "C:\Users\mouhamed aziz khaldi\Desktop\fleuriste"
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 2: INITIALISER GIT
+═══════════════════════════════════════════════════════════════
+
+git init
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 3: AJOUTER TOUS LES FICHIERS
+═══════════════════════════════════════════════════════════════
+
+git add .
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 4: CRÉER UN COMMIT
+═══════════════════════════════════════════════════════════════
+
+git commit -m "Site fleuriste e-commerce"
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 5: RENOMMER LA BRANCHE
+═══════════════════════════════════════════════════════════════
+
+git branch -M main
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 6: AJOUTER VOTRE REPOSITORY GITHUB
+═══════════════════════════════════════════════════════════════
+
+⚠️ REMPLACEZ "VOTRE-USERNAME" par votre nom d'utilisateur GitHub!
+
+git remote add origin https://github.com/VOTRE-USERNAME/fleuriste-ecommerce.git
+
+Exemple si votre nom est "mouhamed":
+git remote add origin https://github.com/mouhamed/fleuriste-ecommerce.git
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 7: ENVOYER VOTRE CODE
+═══════════════════════════════════════════════════════════════
+
+git push -u origin main
+
+Si on vous demande un mot de passe:
+→ Utilisez un Personal Access Token (voir ETAPES_COMPLETES.txt)
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 8: METTRE À JOUR LES URLs (APRÈS AVOIR OBTENU VOTRE URL VERCEL)
+═══════════════════════════════════════════════════════════════
+
+⚠️ REMPLACEZ "https://votre-url.vercel.app" par votre vraie URL Vercel!
+
+node update-urls.js "https://votre-url.vercel.app"
+
+Exemple:
+node update-urls.js "https://fleuriste-abc123.vercel.app"
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 9: ENVOYER LES MODIFICATIONS
+═══════════════════════════════════════════════════════════════
+
+git add .
+git commit -m "Update URLs for production"
+git push
+
+═══════════════════════════════════════════════════════════════
+FIN! Vercel redéploiera automatiquement votre site! 🎉
+

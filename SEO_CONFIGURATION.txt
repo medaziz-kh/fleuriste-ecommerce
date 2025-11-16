@@ -1,0 +1,98 @@
+=== CONFIGURATION SEO POUR GOOGLE ===
+
+Pour que votre site soit visible sur Google, suivez ces étapes:
+
+═══════════════════════════════════════════════════════════════
+1. METTRE À JOUR LES URLS DANS LES FICHIERS
+═══════════════════════════════════════════════════════════════
+
+Après avoir déployé votre site, remplacez "https://votre-site.com" par votre vraie URL:
+
+Fichiers à modifier:
+- index.html (ligne avec og:url et canonical)
+- public/sitemap.xml (toutes les URLs)
+- public/robots.txt (ligne Sitemap)
+
+Exemple si votre site est sur Vercel:
+https://fleuriste-ecommerce.vercel.app
+
+═══════════════════════════════════════════════════════════════
+2. SOUMETTRE VOTRE SITE À GOOGLE
+═══════════════════════════════════════════════════════════════
+
+A. Google Search Console:
+   1. Allez sur https://search.google.com/search-console
+   2. Cliquez sur "Ajouter une propriété"
+   3. Entrez l'URL de votre site
+   4. Vérifiez la propriété (méthode recommandée: fichier HTML)
+   5. Téléchargez le fichier de vérification
+   6. Placez-le dans le dossier public/
+   7. Redéployez votre site
+
+B. Soumettre le sitemap:
+   1. Dans Google Search Console, allez dans "Sitemaps"
+   2. Entrez: sitemap.xml
+   3. Cliquez sur "Envoyer"
+
+═══════════════════════════════════════════════════════════════
+3. OPTIMISATIONS AJOUTÉES
+═══════════════════════════════════════════════════════════════
+
+✅ Meta tags SEO (title, description, keywords)
+✅ Open Graph tags (Facebook, LinkedIn)
+✅ Twitter Cards
+✅ Robots.txt
+✅ Sitemap.xml
+✅ Canonical URLs
+✅ Langue définie (fr)
+✅ Viewport mobile-friendly
+
+═══════════════════════════════════════════════════════════════
+4. AMÉLIORATIONS RECOMMANDÉES
+═══════════════════════════════════════════════════════════════
+
+A. Ajouter des images optimisées:
+   - Créez une image og-image.jpg (1200x630px) pour les réseaux sociaux
+   - Placez-la dans le dossier public/
+   - Optimisez toutes les images (WebP format)
+
+B. Ajouter du contenu texte:
+   - Ajoutez plus de texte descriptif sur votre page
+   - Utilisez des balises H1, H2, H3 correctement
+   - Ajoutez des alt text à toutes les images
+
+C. Performance:
+   - Optimisez les images
+   - Utilisez le lazy loading (déjà implémenté)
+   - Minimisez le CSS et JavaScript
+
+D. Liens internes:
+   - Ajoutez des liens entre vos pages
+   - Créez une page "À propos" et "Contact"
+
+═══════════════════════════════════════════════════════════════
+5. VÉRIFIER L'INDEXATION
+═══════════════════════════════════════════════════════════════
+
+Après quelques jours:
+1. Allez sur Google
+2. Tapez: site:votre-site.com
+3. Vous devriez voir vos pages indexées
+
+═══════════════════════════════════════════════════════════════
+6. TEMPS D'INDEXATION
+═══════════════════════════════════════════════════════════════
+
+- Google peut prendre 1-2 semaines pour indexer votre site
+- La soumission via Search Console accélère le processus
+- Publiez régulièrement du nouveau contenu
+
+═══════════════════════════════════════════════════════════════
+7. OUTILS UTILES
+═══════════════════════════════════════════════════════════════
+
+- Google Search Console: https://search.google.com/search-console
+- Google Analytics: https://analytics.google.com
+- PageSpeed Insights: https://pagespeed.web.dev
+- Rich Results Test: https://search.google.com/test/rich-results
+

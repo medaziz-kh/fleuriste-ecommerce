@@ -12,6 +12,8 @@ interface PaymentPageProps {
 }
 
 interface PaymentFormData {
+  firstName: string;
+  lastName: string;
   cardNumber: string;
   cardName: string;
   expiryDate: string;
@@ -24,6 +26,8 @@ interface PaymentFormData {
 
 export function PaymentPage({ product, onBack, onPaymentSuccess }: PaymentPageProps) {
   const [formData, setFormData] = useState<PaymentFormData>({
+    firstName: '',
+    lastName: '',
     cardNumber: '',
     cardName: '',
     expiryDate: '',
@@ -75,12 +79,20 @@ export function PaymentPage({ product, onBack, onPaymentSuccess }: PaymentPagePr
   const validateForm = (): boolean => {
     const newErrors: Partial<PaymentFormData> = {};
 
+    if (!formData.firstName || formData.firstName.length < 2) {
+      newErrors.firstName = 'Prénom requis (minimum 2 caractères)';
+    }
+
+    if (!formData.lastName || formData.lastName.length < 2) {
+      newErrors.lastName = 'Nom requis (minimum 2 caractères)';
+    }
+
     if (!formData.cardNumber || formData.cardNumber.replace(/\s/g, '').length < 16) {
       newErrors.cardNumber = 'Numéro de carte invalide';
     }
 
     if (!formData.cardName || formData.cardName.length < 3) {
-      newErrors.cardName = 'Nom requis';
+      newErrors.cardName = 'Nom sur la carte requis';
     }
 
     if (!formData.expiryDate || !/^\d{2}\/\d{2}$/.test(formData.expiryDate)) {
@@ -281,6 +293,47 @@ export function PaymentPage({ product, onBack, onPaymentSuccess }: PaymentPagePr
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* First Name and Last Name */}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-2 block text-sm font-medium text-foreground">
+                        Prénom <span className="text-destructive">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.firstName}
+                        onChange={(e) => handleInputChange('firstName', e.target.value)}
+                        placeholder="Jean"
+                        className={cn(
+                          "w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring",
+                          errors.firstName && "border-destructive"
+                        )}
+                      />
+                      {errors.firstName && (
+                        <p className="mt-1 text-sm text-destructive">{errors.firstName}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className="mb-2 block text-sm font-medium text-foreground">
+                        Nom <span className="text-destructive">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.lastName}
+                        onChange={(e) => handleInputChange('lastName', e.target.value)}
+                        placeholder="Dupont"
+                        className={cn(
+                          "w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring",
+                          errors.lastName && "border-destructive"
+                        )}
+                      />
+                      {errors.lastName && (
+                        <p className="mt-1 text-sm text-destructive">{errors.lastName}</p>
+                      )}
+                    </div>
+                  </div>
+
                   {/* Card Number */}
                   <div>
                     <label className="mb-2 block text-sm font-medium text-foreground">

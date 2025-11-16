@@ -1,0 +1,223 @@
+=== TOUTES LES ÉTAPES POUR DÉPLOYER VOTRE SITE ===
+
+Je vais vous guider étape par étape. Copiez-collez simplement les commandes!
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 1: INSTALLER GIT (si pas déjà installé)
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur: https://git-scm.com/download/win
+2. Téléchargez Git pour Windows
+3. Installez-le (cliquez sur "Next" partout)
+4. Redémarrez votre terminal après l'installation
+
+Vérifier si Git est installé:
+Ouvrez un terminal (cmd ou PowerShell) et tapez:
+git --version
+
+Si vous voyez un numéro de version, Git est installé! ✅
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 2: CRÉER UN COMPTE GITHUB
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur: https://github.com
+2. Cliquez sur "Sign up" (en haut à droite)
+3. Créez votre compte (nom d'utilisateur, email, mot de passe)
+4. Vérifiez votre email
+5. Connectez-vous
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 3: CRÉER UN NOUVEAU REPOSITORY SUR GITHUB
+═══════════════════════════════════════════════════════════════
+
+1. Sur GitHub, cliquez sur le "+" en haut à droite
+2. Cliquez sur "New repository"
+3. Nom du repository: fleuriste-ecommerce
+4. Description: Site e-commerce de fleuriste
+5. Laissez "Public" (ou choisissez "Private")
+6. NE cochez PAS "Add a README file"
+7. NE cochez PAS "Add .gitignore"
+8. NE cochez PAS "Choose a license"
+9. Cliquez sur "Create repository"
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 4: ENVOYER VOTRE CODE SUR GITHUB
+═══════════════════════════════════════════════════════════════
+
+Ouvrez un terminal (cmd ou PowerShell) dans votre dossier projet.
+
+1. Allez dans votre dossier:
+   cd "C:\Users\mouhamed aziz khaldi\Desktop\fleuriste"
+
+2. Initialisez Git:
+   git init
+
+3. Ajoutez tous les fichiers:
+   git add .
+
+4. Créez un commit:
+   git commit -m "Premier commit - Site fleuriste"
+
+5. Renommez la branche:
+   git branch -M main
+
+6. Ajoutez votre repository GitHub (REMPLACEZ VOTRE-USERNAME):
+   git remote add origin https://github.com/VOTRE-USERNAME/fleuriste-ecommerce.git
+   
+   Exemple si votre nom d'utilisateur est "mouhamed":
+   git remote add origin https://github.com/mouhamed/fleuriste-ecommerce.git
+
+7. Envoyez votre code:
+   git push -u origin main
+
+   Si GitHub vous demande un mot de passe:
+   - Utilisez un "Personal Access Token" (voir étape suivante)
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 5: CRÉER UN TOKEN GITHUB (si nécessaire)
+═══════════════════════════════════════════════════════════════
+
+Si git push vous demande un mot de passe:
+
+1. Allez sur GitHub > Settings (en haut à droite, votre photo)
+2. En bas à gauche, cliquez sur "Developer settings"
+3. Cliquez sur "Personal access tokens" > "Tokens (classic)"
+4. Cliquez sur "Generate new token" > "Generate new token (classic)"
+5. Donnez un nom: "fleuriste-deploy"
+6. Cochez "repo" (toutes les cases sous "repo")
+7. Cliquez sur "Generate token" en bas
+8. COPIEZ le token (vous ne le reverrez plus!)
+9. Utilisez ce token comme mot de passe lors du git push
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 6: CRÉER UN COMPTE VERCEL
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur: https://vercel.com
+2. Cliquez sur "Sign Up"
+3. Cliquez sur "Continue with GitHub"
+4. Autorisez Vercel à accéder à votre GitHub
+5. Votre compte est créé!
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 7: DÉPLOYER VOTRE SITE SUR VERCEL
+═══════════════════════════════════════════════════════════════
+
+1. Sur Vercel, cliquez sur "Add New..." (en haut à droite)
+2. Cliquez sur "Project"
+3. Vous verrez la liste de vos repositories GitHub
+4. Trouvez "fleuriste-ecommerce" et cliquez sur "Import"
+5. Configuration (Vercel détecte automatiquement):
+   - Framework Preset: Vite (devrait être détecté)
+   - Root Directory: ./
+   - Build Command: pnpm build (ou npm run build)
+   - Output Directory: dist
+   - Install Command: pnpm install (ou npm install)
+6. Cliquez sur "Environment Variables" (Variables d'environnement)
+7. Ajoutez cette variable:
+   - Name: VITE_API_URL
+   - Value: http://localhost:3001
+   (On la changera plus tard avec l'URL du backend)
+8. Cliquez sur "Deploy"
+9. Attendez 1-2 minutes...
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 8: COPIER VOTRE URL VERCEL
+═══════════════════════════════════════════════════════════════
+
+Quand le déploiement est terminé:
+
+1. Vous verrez: "Congratulations! Your deployment has been created."
+2. En haut de la page, vous verrez une URL comme:
+   https://fleuriste-ecommerce-abc123.vercel.app
+3. COPIEZ cette URL complète
+4. Notez-la quelque part, vous en aurez besoin!
+
+C'EST VOTRE URL VERCEL! 🎉
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 9: DÉPLOYER LE BACKEND SUR RAILWAY
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur: https://railway.app
+2. Cliquez sur "Login" > "Login with GitHub"
+3. Cliquez sur "New Project"
+4. Cliquez sur "Deploy from GitHub repo"
+5. Sélectionnez votre repository "fleuriste-ecommerce"
+6. Railway va détecter automatiquement le dossier server/
+7. Cliquez sur votre service
+8. Allez dans l'onglet "Variables"
+9. Ajoutez ces variables:
+   
+   Variable 1:
+   - Key: TELEGRAM_BOT_TOKEN
+   - Value: votre_token_telegram
+   
+   Variable 2:
+   - Key: TELEGRAM_CHAT_ID
+   - Value: votre_chat_id_telegram
+   
+   Variable 3:
+   - Key: FRONTEND_URL
+   - Value: votre_url_vercel (celle que vous avez copiée à l'étape 8)
+
+10. Railway va redéployer automatiquement
+11. Attendez 1-2 minutes
+12. Cliquez sur votre service
+13. Allez dans l'onglet "Settings"
+14. Cliquez sur "Generate Domain"
+15. COPIEZ l'URL générée (ex: https://fleuriste-production.up.railway.app)
+
+C'EST VOTRE URL BACKEND! 🎉
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 10: METTRE À JOUR L'URL DU BACKEND DANS VERCEL
+═══════════════════════════════════════════════════════════════
+
+1. Retournez sur Vercel
+2. Allez dans votre projet
+3. Cliquez sur "Settings"
+4. Cliquez sur "Environment Variables"
+5. Trouvez VITE_API_URL
+6. Cliquez sur les 3 points (...) > "Edit"
+7. Remplacez "http://localhost:3001" par votre URL Railway
+   Exemple: https://fleuriste-production.up.railway.app
+8. Cliquez sur "Save"
+9. Allez dans l'onglet "Deployments"
+10. Cliquez sur les 3 points du dernier déploiement > "Redeploy"
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 11: METTRE À JOUR LES URLs DANS LES FICHIERS
+═══════════════════════════════════════════════════════════════
+
+Maintenant, vous avez:
+- URL Frontend (Vercel): https://votre-site.vercel.app
+- URL Backend (Railway): https://votre-backend.railway.app
+
+Vous devez mettre à jour les fichiers avec votre URL Vercel.
+
+Je vais créer un script pour vous aider à le faire automatiquement!
+
+═══════════════════════════════════════════════════════════════
+RÉSUMÉ DES URLs À NOTER
+═══════════════════════════════════════════════════════════════
+
+Notez ces informations:
+
+URL Frontend (Vercel): _________________________________
+URL Backend (Railway): _________________________________
+Token Telegram: _________________________________
+Chat ID Telegram: _________________________________
+
+═══════════════════════════════════════════════════════════════
+VÉRIFICATION FINALE
+═══════════════════════════════════════════════════════════════
+
+1. Visitez votre site: https://votre-url-vercel.vercel.app
+2. Testez l'API: https://votre-url-railway.railway.app/api/health
+3. Faites un test de paiement
+4. Vérifiez que vous recevez le message Telegram
+
+Si tout fonctionne, FÉLICITATIONS! 🎉🎉🎉
+

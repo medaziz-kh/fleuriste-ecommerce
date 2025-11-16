@@ -1,0 +1,255 @@
+=== GUIDE DÉTAILLÉ : METTRE À JOUR LES URLS ===
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 1: TROUVER VOTRE URL DE PRODUCTION
+═══════════════════════════════════════════════════════════════
+
+Après avoir déployé votre site sur Vercel, vous obtiendrez une URL comme:
+
+Exemples d'URLs Vercel:
+- https://fleuriste-ecommerce.vercel.app
+- https://fleuriste-ecommerce-abc123.vercel.app
+- https://mon-fleuriste.vercel.app
+
+Où trouver votre URL:
+1. Allez sur https://vercel.com
+2. Connectez-vous
+3. Cliquez sur votre projet
+4. L'URL est affichée en haut de la page
+5. COPIEZ cette URL complète (avec https://)
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 2: MODIFIER LE FICHIER index.html
+═══════════════════════════════════════════════════════════════
+
+Fichier à modifier: index.html (à la racine du projet)
+
+AVANT (exemple):
+---
+<meta property="og:url" content="https://votre-site.com" />
+<link rel="canonical" href="https://votre-site.com" />
+---
+
+APRÈS (remplacez par VOTRE URL Vercel):
+---
+<meta property="og:url" content="https://fleuriste-ecommerce.vercel.app" />
+<link rel="canonical" href="https://fleuriste-ecommerce.vercel.app" />
+---
+
+INSTRUCTIONS DÉTAILLÉES:
+1. Ouvrez le fichier index.html dans votre éditeur
+2. Cherchez la ligne avec: <meta property="og:url"
+3. Remplacez "https://votre-site.com" par votre URL Vercel
+4. Cherchez la ligne avec: <link rel="canonical"
+5. Remplacez "https://votre-site.com" par votre URL Vercel
+6. SAUVEZ le fichier (Ctrl + S)
+
+EXEMPLE COMPLET:
+Si votre URL Vercel est: https://mon-fleuriste.vercel.app
+
+Vous devez changer:
+<meta property="og:url" content="https://votre-site.com" />
+En:
+<meta property="og:url" content="https://mon-fleuriste.vercel.app" />
+
+Et:
+<link rel="canonical" href="https://votre-site.com" />
+En:
+<link rel="canonical" href="https://mon-fleuriste.vercel.app" />
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 3: MODIFIER LE FICHIER public/sitemap.xml
+═══════════════════════════════════════════════════════════════
+
+Fichier à modifier: public/sitemap.xml
+
+AVANT (exemple):
+---
+<url>
+  <loc>https://votre-site.com/</loc>
+  ...
+</url>
+<url>
+  <loc>https://votre-site.com/#produits</loc>
+  ...
+</url>
+<url>
+  <loc>https://votre-site.com/#categories</loc>
+  ...
+</url>
+---
+
+APRÈS (remplacez TOUTES les occurrences):
+---
+<url>
+  <loc>https://fleuriste-ecommerce.vercel.app/</loc>
+  ...
+</url>
+<url>
+  <loc>https://fleuriste-ecommerce.vercel.app/#produits</loc>
+  ...
+</url>
+<url>
+  <loc>https://fleuriste-ecommerce.vercel.app/#categories</loc>
+  ...
+</url>
+---
+
+INSTRUCTIONS DÉTAILLÉES:
+1. Ouvrez le fichier public/sitemap.xml
+2. Utilisez la fonction "Remplacer" de votre éditeur:
+   - Dans VS Code: Ctrl + H
+   - Dans Notepad++: Ctrl + H
+   - Dans Sublime: Ctrl + H
+3. Dans "Rechercher", tapez: https://votre-site.com
+4. Dans "Remplacer par", tapez: VOTRE URL Vercel
+5. Cliquez sur "Remplacer tout" ou "Replace All"
+6. Vérifiez que TOUTES les URLs ont été remplacées (il y en a 3)
+7. SAUVEZ le fichier
+
+EXEMPLE COMPLET:
+Si votre URL est: https://mon-fleuriste.vercel.app
+
+Remplacer:
+https://votre-site.com
+Par:
+https://mon-fleuriste.vercel.app
+
+Résultat:
+- https://mon-fleuriste.vercel.app/
+- https://mon-fleuriste.vercel.app/#produits
+- https://mon-fleuriste.vercel.app/#categories
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 4: MODIFIER LE FICHIER public/robots.txt
+═══════════════════════════════════════════════════════════════
+
+Fichier à modifier: public/robots.txt
+
+AVANT (exemple):
+---
+Sitemap: https://votre-site.com/sitemap.xml
+---
+
+APRÈS (remplacez par VOTRE URL):
+---
+Sitemap: https://fleuriste-ecommerce.vercel.app/sitemap.xml
+---
+
+INSTRUCTIONS DÉTAILLÉES:
+1. Ouvrez le fichier public/robots.txt
+2. Trouvez la ligne qui commence par: Sitemap:
+3. Remplacez "https://votre-site.com" par votre URL Vercel
+4. Gardez "/sitemap.xml" à la fin
+5. SAUVEZ le fichier
+
+EXEMPLE COMPLET:
+Si votre URL est: https://mon-fleuriste.vercel.app
+
+Changer:
+Sitemap: https://votre-site.com/sitemap.xml
+En:
+Sitemap: https://mon-fleuriste.vercel.app/sitemap.xml
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 5: VÉRIFIER LES MODIFICATIONS
+═══════════════════════════════════════════════════════════════
+
+Avant de redéployer, vérifiez que vous avez bien modifié:
+
+✅ index.html - 2 URLs à changer
+✅ public/sitemap.xml - 3 URLs à changer
+✅ public/robots.txt - 1 URL à changer
+
+TOTAL: 6 URLs à remplacer
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 6: REDÉPLOYER VOTRE SITE
+═══════════════════════════════════════════════════════════════
+
+Après avoir modifié les fichiers:
+
+1. Si vous utilisez Git:
+   git add .
+   git commit -m "Update URLs for production"
+   git push
+
+2. Vercel redéploiera automatiquement votre site
+
+3. OU si vous déployez manuellement:
+   - Allez sur Vercel
+   - Cliquez sur "Redeploy" ou attendez le déploiement automatique
+
+═══════════════════════════════════════════════════════════════
+EXEMPLE COMPLET AVEC UNE URL RÉELLE
+═══════════════════════════════════════════════════════════════
+
+Supposons que votre URL Vercel est:
+https://fleuriste-paris-2024.vercel.app
+
+1. index.html:
+   AVANT: <meta property="og:url" content="https://votre-site.com" />
+   APRÈS: <meta property="og:url" content="https://fleuriste-paris-2024.vercel.app" />
+   
+   AVANT: <link rel="canonical" href="https://votre-site.com" />
+   APRÈS: <link rel="canonical" href="https://fleuriste-paris-2024.vercel.app" />
+
+2. public/sitemap.xml:
+   AVANT: <loc>https://votre-site.com/</loc>
+   APRÈS: <loc>https://fleuriste-paris-2024.vercel.app/</loc>
+   
+   AVANT: <loc>https://votre-site.com/#produits</loc>
+   APRÈS: <loc>https://fleuriste-paris-2024.vercel.app/#produits</loc>
+   
+   AVANT: <loc>https://votre-site.com/#categories</loc>
+   APRÈS: <loc>https://fleuriste-paris-2024.vercel.app/#categories</loc>
+
+3. public/robots.txt:
+   AVANT: Sitemap: https://votre-site.com/sitemap.xml
+   APRÈS: Sitemap: https://fleuriste-paris-2024.vercel.app/sitemap.xml
+
+═══════════════════════════════════════════════════════════════
+ASTUCE: UTILISER LA FONCTION RECHERCHER/REMPLACER
+═══════════════════════════════════════════════════════════════
+
+Pour aller plus vite, utilisez la fonction "Remplacer" de votre éditeur:
+
+Dans VS Code:
+1. Appuyez sur Ctrl + H (ou Cmd + H sur Mac)
+2. Dans "Rechercher": https://votre-site.com
+3. Dans "Remplacer": VOTRE URL Vercel
+4. Cliquez sur "Remplacer tout" (icône avec deux flèches)
+5. Répétez pour chaque fichier
+
+Cela remplacera TOUTES les occurrences en une seule fois!
+
+═══════════════════════════════════════════════════════════════
+VÉRIFICATION FINALE
+═══════════════════════════════════════════════════════════════
+
+Après le redéploiement, vérifiez que tout fonctionne:
+
+1. Visitez votre site: https://votre-url.vercel.app
+2. Vérifiez le sitemap: https://votre-url.vercel.app/sitemap.xml
+3. Vérifiez robots.txt: https://votre-url.vercel.app/robots.txt
+
+Si vous voyez vos nouvelles URLs, c'est bon! ✅
+
+═══════════════════════════════════════════════════════════════
+PROBLÈMES COURANTS
+═══════════════════════════════════════════════════════════════
+
+❌ "Je ne trouve pas le fichier"
+   → Les fichiers sont à la racine du projet
+   → index.html est à la racine
+   → public/sitemap.xml et public/robots.txt sont dans le dossier public/
+
+❌ "J'ai oublié de remplacer une URL"
+   → Utilisez Ctrl + F pour chercher "votre-site.com"
+   → Remplacez toutes les occurrences
+
+❌ "Mon site ne se met pas à jour"
+   → Attendez 1-2 minutes après le push
+   → Vérifiez les déploiements sur Vercel
+   → Videz le cache de votre navigateur (Ctrl + F5)
+
