@@ -1,0 +1,100 @@
+=== GUIDE DE DÉPLOIEMENT ===
+
+Pour rendre votre site accessible publiquement, vous avez plusieurs options:
+
+═══════════════════════════════════════════════════════════════
+OPTION 1: VERCEL (Frontend) + RAILWAY (Backend) - RECOMMANDÉ
+═══════════════════════════════════════════════════════════════
+
+FRONTEND (Vercel - Gratuit):
+1. Créez un compte sur https://vercel.com
+2. Installez Vercel CLI: npm i -g vercel
+3. Dans le dossier racine, exécutez: vercel
+4. Suivez les instructions
+5. Configurez la variable d'environnement:
+   - VITE_API_URL=https://votre-backend.railway.app
+6. Votre site sera sur: https://votre-site.vercel.app
+
+BACKEND (Railway - Gratuit avec crédits):
+1. Créez un compte sur https://railway.app
+2. Cliquez sur "New Project" > "Deploy from GitHub repo"
+3. Sélectionnez votre repo
+4. Railway détectera automatiquement le dossier server/
+5. Configurez les variables d'environnement:
+   - TELEGRAM_BOT_TOKEN=votre_token
+   - TELEGRAM_CHAT_ID=votre_chat_id
+   - PORT=3001 (automatique)
+6. Votre API sera sur: https://votre-projet.railway.app
+
+═══════════════════════════════════════════════════════════════
+OPTION 2: NETLIFY (Frontend) + RENDER (Backend)
+═══════════════════════════════════════════════════════════════
+
+FRONTEND (Netlify - Gratuit):
+1. Créez un compte sur https://netlify.com
+2. Installez Netlify CLI: npm i -g netlify-cli
+3. Dans le dossier racine: netlify deploy --prod
+4. Configurez les variables d'environnement dans le dashboard:
+   - VITE_API_URL=https://votre-backend.onrender.com
+5. Votre site sera sur: https://votre-site.netlify.app
+
+BACKEND (Render - Gratuit):
+1. Créez un compte sur https://render.com
+2. Cliquez sur "New" > "Web Service"
+3. Connectez votre repo GitHub
+4. Configuration:
+   - Build Command: cd server && npm install
+   - Start Command: cd server && npm start
+   - Root Directory: server
+5. Configurez les variables d'environnement:
+   - TELEGRAM_BOT_TOKEN
+   - TELEGRAM_CHAT_ID
+6. Votre API sera sur: https://votre-projet.onrender.com
+
+═══════════════════════════════════════════════════════════════
+OPTION 3: VPS (Serveur dédié) - Plus de contrôle
+═══════════════════════════════════════════════════════════════
+
+1. Achetez un VPS (DigitalOcean, Linode, OVH, etc.)
+2. Installez Node.js et PM2
+3. Clonez votre repo
+4. Configurez Nginx comme reverse proxy
+5. Utilisez PM2 pour gérer les processus
+6. Configurez un domaine avec DNS
+
+═══════════════════════════════════════════════════════════════
+ÉTAPES IMPORTANTES AVANT DÉPLOIEMENT
+═══════════════════════════════════════════════════════════════
+
+1. Mettre à jour l'URL de l'API dans le frontend:
+   - Créez un fichier .env.production avec:
+     VITE_API_URL=https://votre-backend-url.com
+
+2. Mettre à jour CORS dans le backend:
+   - Ajoutez votre domaine frontend dans server/index.js
+
+3. Tester localement avec les URLs de production
+
+4. Vérifier que toutes les variables d'environnement sont configurées
+
+═══════════════════════════════════════════════════════════════
+CONFIGURATION DES VARIABLES D'ENVIRONNEMENT
+═══════════════════════════════════════════════════════════════
+
+FRONTEND (.env.production):
+VITE_API_URL=https://votre-backend.railway.app
+
+BACKEND (dans le dashboard de votre hébergeur):
+TELEGRAM_BOT_TOKEN=votre_token
+TELEGRAM_CHAT_ID=votre_chat_id
+PORT=3001
+
+═══════════════════════════════════════════════════════════════
+APRÈS DÉPLOIEMENT
+═══════════════════════════════════════════════════════════════
+
+1. Testez votre site: https://votre-site.vercel.app
+2. Testez l'API: https://votre-backend.railway.app/api/health
+3. Testez un paiement complet
+4. Vérifiez que vous recevez les messages Telegram
+

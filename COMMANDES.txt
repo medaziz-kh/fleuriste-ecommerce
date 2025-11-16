@@ -1,0 +1,34 @@
+=== COMMANDES POUR EXÉCUTER LE PROJET ===
+
+⚠️ IMPORTANT: Vous devez configurer Telegram avant de démarrer (voir CONFIGURATION_TELEGRAM.txt)
+
+1. Installer les dépendances du frontend:
+   pnpm install
+
+2. Installer les dépendances du backend:
+   cd server
+   npm install
+   cd ..
+
+3. Configurer Telegram (obligatoire):
+   - Créez un fichier .env à la racine du projet
+   - Ajoutez vos credentials Telegram (voir CONFIGURATION_TELEGRAM.txt)
+
+4. Démarrer le serveur backend (dans un terminal):
+   cd server
+   npm start
+   (Le serveur sera sur http://localhost:3001)
+
+5. Démarrer le frontend (dans un autre terminal):
+   pnpm dev
+   (Le site sera sur http://localhost:5173)
+
+6. Construire pour la production:
+   pnpm build
+
+7. Prévisualiser la version de production:
+   pnpm preview
+
+NOTE: Les deux serveurs (backend et frontend) doivent être démarrés pour que 
+      les notifications Telegram fonctionnent correctement.
+

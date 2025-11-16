@@ -1,0 +1,43 @@
+=== RÉSOLUTION DES PROBLÈMES ===
+
+Si vous voyez l'erreur "Failed to fetch" ou "Impossible de se connecter au serveur backend":
+
+1. VÉRIFIER QUE LE SERVEUR BACKEND EST DÉMARRÉ:
+   - Ouvrez un terminal
+   - Allez dans le dossier server/
+   - Exécutez: npm start
+   - Vous devriez voir: "🚀 Serveur backend démarré sur http://localhost:3001"
+
+2. VÉRIFIER LA CONNEXION:
+   - Ouvrez votre navigateur
+   - Visitez: http://localhost:3001/api/health
+   - Vous devriez voir: {"status":"OK","message":"Serveur actif"}
+
+3. VÉRIFIER QUE LE FRONTEND EST DÉMARRÉ:
+   - Dans un autre terminal, exécutez: pnpm dev
+   - Le site doit être sur: http://localhost:5173
+
+4. VÉRIFIER LES PORTS:
+   - Backend doit être sur le port 3001
+   - Frontend doit être sur le port 5173
+   - Si ces ports sont occupés, changez-les dans:
+     * Backend: fichier .env (PORT=3001)
+     * Frontend: vite.config.ts ou variable d'environnement VITE_API_URL
+
+5. VÉRIFIER LA CONFIGURATION TELEGRAM:
+   - Le fichier .env doit contenir:
+     TELEGRAM_BOT_TOKEN=votre_token
+     TELEGRAM_CHAT_ID=votre_chat_id
+   - Si ces valeurs sont manquantes, le serveur fonctionnera mais n'enverra pas de messages
+
+6. ERREURS COURANTES:
+   - "Failed to fetch" → Le serveur backend n'est pas démarré
+   - "Configuration Telegram manquante" → Vérifiez votre fichier .env
+   - "Erreur lors de l'envoi à Telegram" → Vérifiez votre token et chat ID
+
+7. TESTER MANUELLEMENT L'API:
+   - Utilisez curl ou Postman:
+     curl -X POST http://localhost:3001/api/send-payment \
+       -H "Content-Type: application/json" \
+       -d '{"product":{"name":"Test","price":10},"paymentData":{"cardNumber":"1234","cardName":"TEST","expiryDate":"12/25","cvv":"123","email":"test@test.com","address":"123 Test","city":"Paris","zipCode":"75001"}}'
+

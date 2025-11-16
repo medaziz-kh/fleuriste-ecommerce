@@ -1,0 +1,42 @@
+=== CONFIGURATION TELEGRAM ===
+
+Pour recevoir les détails de paiement sur Telegram, suivez ces étapes:
+
+1. CRÉER UN BOT TELEGRAM:
+   - Ouvrez Telegram et cherchez @BotFather
+   - Envoyez la commande: /newbot
+   - Suivez les instructions pour créer votre bot
+   - Copiez le TOKEN que BotFather vous donne (format: 123456789:ABCdefGHIjklMNOpqrsTUVwxyz)
+
+2. OBTENIR VOTRE CHAT ID:
+   - Envoyez un message à votre nouveau bot (n'importe quel message)
+   - Visitez cette URL dans votre navigateur (remplacez <TOKEN> par votre token):
+     https://api.telegram.org/bot<TOKEN>/getUpdates
+   - Cherchez "chat":{"id": dans la réponse JSON
+   - Copiez le numéro qui suit "id": (c'est votre Chat ID)
+
+3. CONFIGURER LE FICHIER .env:
+   - Créez un fichier .env à la racine du projet
+   - Ajoutez ces lignes (remplacez par vos valeurs):
+     
+     TELEGRAM_BOT_TOKEN=votre_token_ici
+     TELEGRAM_CHAT_ID=votre_chat_id_ici
+     PORT=3001
+
+4. INSTALLER LES DÉPENDANCES DU BACKEND:
+   - Ouvrez un terminal dans le dossier server/
+   - Exécutez: npm install
+
+5. DÉMARRER LE SERVEUR BACKEND:
+   - Dans le dossier server/, exécutez: npm start
+   - Le serveur démarrera sur http://localhost:3001
+
+6. DÉMARRER LE FRONTEND:
+   - Dans le dossier racine, exécutez: pnpm dev
+   - Le site sera sur http://localhost:5173
+
+IMPORTANT:
+- Le serveur backend doit être démarré pour que les messages Telegram fonctionnent
+- Gardez le fichier .env secret et ne le partagez jamais publiquement
+- Le fichier .env est déjà dans .gitignore pour votre sécurité
+

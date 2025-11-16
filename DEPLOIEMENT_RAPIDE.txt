@@ -1,0 +1,95 @@
+=== DÉPLOIEMENT RAPIDE - ÉTAPES SIMPLES ===
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 1: PRÉPARER VOTRE CODE
+═══════════════════════════════════════════════════════════════
+
+1. Créez un compte GitHub si vous n'en avez pas
+2. Créez un nouveau repository
+3. Poussez votre code:
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/votre-username/votre-repo.git
+   git push -u origin main
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 2: DÉPLOYER LE BACKEND (Railway - 5 minutes)
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur https://railway.app
+2. Cliquez sur "Login" > "Login with GitHub"
+3. Cliquez sur "New Project"
+4. Sélectionnez "Deploy from GitHub repo"
+5. Choisissez votre repository
+6. Railway détectera automatiquement le dossier server/
+7. Cliquez sur votre service
+8. Allez dans l'onglet "Variables"
+9. Ajoutez ces variables:
+   - TELEGRAM_BOT_TOKEN = votre_token
+   - TELEGRAM_CHAT_ID = votre_chat_id
+10. Copiez l'URL de votre service (ex: https://votre-projet.railway.app)
+    C'est votre URL backend!
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 3: DÉPLOYER LE FRONTEND (Vercel - 3 minutes)
+═══════════════════════════════════════════════════════════════
+
+1. Allez sur https://vercel.com
+2. Cliquez sur "Sign Up" > "Continue with GitHub"
+3. Cliquez sur "Add New..." > "Project"
+4. Importez votre repository GitHub
+5. Configuration:
+   - Framework Preset: Vite
+   - Root Directory: ./
+   - Build Command: pnpm build (ou npm run build)
+   - Output Directory: dist
+6. Cliquez sur "Environment Variables"
+7. Ajoutez:
+   - VITE_API_URL = https://votre-projet.railway.app
+   (l'URL que vous avez copiée à l'étape 2)
+8. Cliquez sur "Deploy"
+9. Votre site sera en ligne en 2 minutes!
+
+═══════════════════════════════════════════════════════════════
+ÉTAPE 4: TESTER
+═══════════════════════════════════════════════════════════════
+
+1. Visitez votre site Vercel (ex: https://votre-site.vercel.app)
+2. Testez l'API: https://votre-projet.railway.app/api/health
+3. Faites un test de paiement
+4. Vérifiez que vous recevez le message Telegram
+
+═══════════════════════════════════════════════════════════════
+PROBLÈMES COURANTS
+═══════════════════════════════════════════════════════════════
+
+❌ Erreur CORS:
+   → Ajoutez votre URL Vercel dans les variables d'environnement Railway:
+     FRONTEND_URL=https://votre-site.vercel.app
+
+❌ Backend ne démarre pas:
+   → Vérifiez que le "Start Command" est: node index.js
+   → Vérifiez que le "Root Directory" est: server
+
+❌ Variables d'environnement non trouvées:
+   → Vérifiez que vous les avez bien ajoutées dans Railway
+   → Redéployez après avoir ajouté les variables
+
+═══════════════════════════════════════════════════════════════
+COÛT
+═══════════════════════════════════════════════════════════════
+
+✅ Vercel: GRATUIT (illimité pour projets personnels)
+✅ Railway: GRATUIT (500 heures/mois, puis $5/mois)
+✅ Total: GRATUIT pour commencer!
+
+═══════════════════════════════════════════════════════════════
+SUPPORT
+═══════════════════════════════════════════════════════════════
+
+Si vous avez des problèmes:
+1. Vérifiez les logs dans Railway (onglet "Deployments" > "View Logs")
+2. Vérifiez les logs dans Vercel (onglet "Deployments" > cliquez sur un déploiement)
+3. Testez l'API directement: https://votre-backend.railway.app/api/health
+
